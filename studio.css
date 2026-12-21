@@ -78,7 +78,7 @@ a { text-underline-offset: 4px; }
   text-transform: uppercase;
   color: var(--studio-text);
 }
-.intro-showcase h1 span { color: var(--studio-blue); }
+.intro-showcase h1 span { color: var(--studio-blue); background: none; -webkit-background-clip: initial; background-clip: initial; }
 .intro-showcase .intro-copy {
   max-width: 520px;
   margin: 0 0 30px;
@@ -343,3 +343,9 @@ html[data-theme="light"] .ui-settings-trigger { background: #fff !important; col
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Retire the former ambient gradient wash in the standard studio theme. */
+body:before { display: none !important; }
+.ambient-background, .aurora-ribbon, .particle-canvas { display: none !important; }
+.project-card:hover { transform: none !important; background: #142139; }
+html[data-theme="light"] .project-card:hover { background: #e6edf7; }
