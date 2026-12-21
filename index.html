@@ -22,10 +22,9 @@
   <title>RqJey STUDIO | AURORA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ui-settings.css">
-  <link rel="stylesheet" href="studio.css">
 </head>
 <body class="rq-loading">
   <div class="boot-screen" id="bootScreen" role="status" aria-label="RqJey STUDIO | AURORA loading">
@@ -61,33 +60,24 @@
     </header>
     <main id="top">
       <section class="intro intro-showcase">
+        <div class="hero-glow"></div>
         <div class="showcase-copy">
-          <h1 data-i18n-html="heroTitle">Создаю вещи,<br>которыми пользуются.</h1>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> RQJEY STUDIO <span class="eyebrow-divider">/</span> AURORA</div>
+          <div class="showcase-index"><span>01</span><i></i><span>05</span><span class="index-caption" data-i18n="showcaseLabel">КОЛЛЕКЦИЯ ИНСТРУМЕНТОВ</span></div>
           <p class="intro-copy" data-i18n="heroCopy">Полезные клиентские модификации для более удобной игры. Выбирай инструмент, изучай версии и скачивай актуальные сборки в пару кликов.</p>
-          <div class="hero-actions">
-            <a class="primary-cta" href="#projects"><span data-i18n="exploreMods">Смотреть проекты</span><span aria-hidden="true">↓</span></a>
-            <button class="secondary-cta" id="heroGithub" type="button" aria-haspopup="dialog" aria-controls="githubChoiceBackdrop"><span data-i18n="openGithub">Открыть GitHub</span><span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="intro-meta">
-            <span><b id="projectCount">0</b> <span data-i18n="projectsWord">проектов</span></span>
-            <span class="meta-divider"></span>
-            <span data-i18n="autoReleases">Релизы синхронизируются с GitHub</span>
-          </div>
+          <div class="hero-actions"><a class="primary-cta" href="#projects"><span data-i18n="exploreMods">Исследовать моды</span> <span>↓</span></a><button class="secondary-cta" id="heroGithub" type="button" aria-haspopup="dialog" aria-controls="githubChoiceBackdrop"><span data-i18n="openGithub">Открыть GitHub</span> <span aria-hidden="true">↗</span></button></div>
+          <div class="intro-meta"><span><i class="meta-dot"></i><b id="projectCount">0</b> <span data-i18n="projectsWord">проектов</span></span><span class="meta-divider"></span><span data-i18n="autoReleases">Автообновление из GitHub Releases</span><span class="meta-divider"></span><span>Fabric · Client-side</span></div>
         </div>
-        <div class="showcase-art studio-plate" aria-label="RqJey — независимая разработка">
-          <div class="plate-top"><span>RQJEY / STUDIO</span><span>PERSONAL WORKS</span></div>
-          <div class="plate-emblem">
-            <svg class="plate-orbit" viewBox="0 0 520 360" aria-hidden="true">
-              <ellipse cx="260" cy="180" rx="224" ry="104" transform="rotate(-24 260 180)"></ellipse>
-              <ellipse cx="260" cy="180" rx="160" ry="72" transform="rotate(32 260 180)"></ellipse>
-              <path d="M32 180H488M260 22V338"></path>
-              <circle cx="412" cy="84" r="5"></circle>
-              <circle cx="111" cy="268" r="4"></circle>
-            </svg>
-            <img src="assets/logo.png" alt="Логотип RqJey">
-            <span class="plate-monogram">RQJ</span>
+        <div class="showcase-art" aria-hidden="true">
+          <div class="showcase-halo halo-a"></div><div class="showcase-halo halo-b"></div>
+          <div class="showcase-topline"><span><i></i> LIVE LIBRARY</span><span>RQ / 2026</span></div>
+          <div class="showcase-stack">
+            <div class="showcase-card card-back"><span class="mini-symbol">⌘</span><span class="mini-lines"><i></i><i></i><i></i></span><b>TOOLS</b></div>
+            <div class="showcase-card card-mid"><span class="mini-symbol">✳</span><span class="mini-lines"><i></i><i></i><i></i></span><b>CLIENT</b></div>
+            <div class="showcase-card card-front"><div class="front-head"><img class="front-logo-icon" src="https://rqjey.github.io/RqJey/assets/logo.png" alt="RqJey"><span class="online-state"><i></i> ONLINE</span></div><div class="front-title">MOD<br><em>COLLECTION</em></div><div class="front-foot"><span>FABRIC / CLIENT-SIDE</span><span>↗</span></div></div>
           </div>
-          <div class="plate-bottom"><span>MODS</span><i></i><span>UTILITIES</span><i></i><span>TOOLS</span></div>
+          <div class="showcase-orbit-number">RQ<span>J</span></div>
+          <div class="showcase-caption"><span>01—05</span><span data-i18n="curatedMods">CURATED MODS</span></div>
         </div>
       </section>
       <section class="projects-section" id="projects">
