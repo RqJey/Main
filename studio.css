@@ -344,8 +344,10 @@ html[data-theme="light"] .ui-settings-trigger { background: #fff !important; col
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Retire the former ambient gradient wash in the standard studio theme. */
-body:before { display: none !important; }
-.ambient-background, .aurora-ribbon, .particle-canvas { display: none !important; }
+/* Retire the former ambient wash in the standard theme without disabling theme variants. */
+body:not(.cosmic-mode):not(.aurora-mode):not(.sakura-mode):before { display: none !important; }
+body:not(.cosmic-mode):not(.aurora-mode):not(.sakura-mode) .ambient-background,
+body:not(.cosmic-mode):not(.aurora-mode):not(.sakura-mode) .aurora-ribbon,
+body:not(.cosmic-mode):not(.aurora-mode):not(.sakura-mode) .particle-canvas { display: none !important; }
 .project-card:hover { transform: none !important; background: #142139; }
 html[data-theme="light"] .project-card:hover { background: #e6edf7; }
