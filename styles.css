@@ -222,3 +222,51 @@ h1 span{color:#aa9685}
 @media(prefers-reduced-motion:reduce){
   .tool-card,.tool-card-large{transition:none}
 }
+
+
+/* Readability pass — clear editorial hierarchy */
+body{font-size:16px;line-height:1.8}
+.main-nav a,.header-cta{font-size:13px}
+.eyebrow{font-size:10px;letter-spacing:.15em}
+h1,h2,h3{ text-wrap:balance }
+.hero-lead{max-width:62ch;font-size:clamp(16px,1.15vw,18px);line-height:1.85}
+.button{font-size:12px;font-weight:700}
+.scroll-cue{font-size:10px}
+.section-note{max-width:52ch;font-size:14px;line-height:1.9}
+.featured-description{max-width:58ch;font-size:14px;line-height:1.85}
+.featured-meta{font-size:10px;letter-spacing:.1em}
+.catalog-title span:first-child{font-size:11px}
+.catalog-title span:last-child{font-size:11px}
+.filter{font-size:11px}
+.search-field input{font-size:13px}
+.project-name{font-size:19px}
+.project-meta{font-size:10px}
+.project-meta .meta-pill{font-size:9px}
+.project-description{max-width:68ch;font-size:13px;line-height:1.85}
+.project-actions a{font-size:10px}
+.loading-row,.empty-row{font-size:13px}
+.catalog-footnote{font-size:11px;line-height:1.8}
+.tool-card-top{font-size:10px}
+.tool-kicker{font-size:10px}
+.tool-card p:not(.tool-kicker){max-width:42ch;font-size:13px;line-height:1.85}
+.tool-link{font-size:11px}
+.about-copy>p:not(.eyebrow){max-width:65ch;font-size:14px;line-height:1.95}
+.social-links a{font-size:11px}
+.news-date{font-size:10px}
+.news-title{font-size:15px;line-height:1.5}
+.news-body{font-size:13px;line-height:1.85}
+.site-footer{font-size:11px}
+.footer-copy{font-size:9px}
+.release-dialog-body{font-size:14px;line-height:1.85}
+.release-dialog-meta{font-size:11px}
+.release-assets-heading{font-size:11px}
+.release-asset{font-size:13px}
+.release-empty{font-size:13px}
+@media(max-width:620px){
+  body{font-size:15px}
+  .hero-lead{font-size:15px;line-height:1.8}
+  .section-note,.about-copy>p:not(.eyebrow){font-size:14px}
+  .project-description,.tool-card p:not(.tool-kicker),.news-body{font-size:13px}
+  .project-name{font-size:17px}
+  .news-title{font-size:14px}
+}
