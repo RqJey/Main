@@ -1,34 +1,18 @@
-# RqJey Studio — Design System
+# RqJey — design system
 
-## Direction
+## Direction contract
+- THESIS: A personal project archive that feels like an independent maker's desk, not a SaaS landing page or generic developer template.
+- OWN-WORLD: Ink-blue work surface, warm mineral paper, acidic chartreuse signal, thin technical rules, oversized blunt display lettering, and a circular orbital maker's mark.
+- STORY: Visitors meet the developer, scan real projects, filter the catalogue, and move directly to current releases; tools and contact links are secondary but easy to find.
+- FIRST VIEWPORT: Split composition: left-aligned oversized three-line statement and two clear actions; right-side custom orbital RQ monogram; compact identity bar above and scroll cue below.
+- FORM: Editorial maker's archive; code-led implementation, with the project catalogue as a ruled list rather than a card grid. Seed: none (unavailable).
+- FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
-A personal developer portfolio presented as a working studio index: precise, practical, and a little experimental. The work itself leads; interface chrome stays quiet. The previous aurora/cosmic card treatment is retired from the default visual world, while the established RqJey name, logo, content, and optional theme choices remain recognizable.
-
-## Palette
-
-- Deep Ink — `#101A2B`: primary dark canvas.
-- Blueprint Panel — `#17243A`: working surfaces and controls.
-- Steel Line — `#34445F`: separators and boundaries.
-- Paper Light — `#EDF2FB`: primary text on dark.
-- Signal Blue — `#8BA8FF`: primary action and hierarchy.
-- Quiet Mint — `#A8E7D2`: live state and small confirmations.
-
-The light theme uses a cool blue-white canvas and dark ink text with the same semantic roles.
-
-## Typography
-
-- Barlow Condensed: large display headings and project names.
-- Onest: navigation, body copy, controls, and supporting information.
-
-## Layout
-
-- Wide, left-aligned studio index with a two-part first viewport.
-- The hero pairs a direct statement and actions with a geometric plate built around the existing RqJey logo.
-- Projects are a single editorial list. Category, name, description, release information, and actions each have a stable column.
-- News and about content use varied editorial spacing rather than identical cards.
-
-## Interaction
-
-- GitHub release fetching, CMS copy, language switching, theme selection, filtering, sorting, project details, downloads, sharing, notifications, and all secondary pages remain functional.
-- Focus states are visible; reduced-motion preferences are respected.
-- Decorative glass, cursor glow, and animated borders are not part of the core visual language.
+## Visual system
+- Palette: ink #111827, raised ink #1B2638, mineral paper #F0F0E9, chartreuse #C7F36B, muted slate #AAB4C3.
+- Typography: Archivo Black for display; Manrope for body and controls.
+- Composition: generous margins, asymmetrical split hero, paper-colour project catalogue, chartreuse tool band, restrained lower-page content.
+- Components: compact navigation, text-first project rows, pill filters, search field, direct release actions, small news list.
+- Motion: short hover shifts only; reduced-motion respected.
+- Responsive: single-column hero and content at narrow widths; mobile navigation toggle; project actions remain visible and reachable.
+- Implementation: static HTML/CSS/vanilla JS. No framework, UI library, build system, or runtime dependency.
