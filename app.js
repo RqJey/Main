@@ -366,10 +366,10 @@
       const latest = item.releases.slice().sort(compareReleasesByPublishedFile)[0];
       const version = latest?.tag_name || latest?.name || "";
       return '<article id="utility-' + escapeHtml(item.id) + '" class="project-card accent-' + escapeHtml(item.accent) + ' utility-card" style="--delay:' + (index * 45) + 'ms">' +
-        '<div class="card-topline"><span class="project-category">' + (language === "ru" ? "УТИЛИТА" : "UTILITY") + '</span><div class="card-top-actions"><span class="card-index">' + String(index + 1).padStart(2,"0") + '</span></div></div>' +
-        '<div class="card-main"><div class="project-icon">' + escapeHtml(item.icon) + '</div><div class="project-heading"><h3>' + escapeHtml(item.name) + '</h3><span class="mc-version">' + escapeHtml(version) + '</span></div></div>' +
+        '<div class="card-topline"><span class="project-category">' + (language === "ru" ? "Утилита" : "Utility") + '</span><div class="card-top-actions"></div></div>' +
+        '<div class="card-main"><div class="project-heading"><h3>' + escapeHtml(item.name) + '</h3><span class="mc-version">' + escapeHtml(version) + '</span></div></div>' +
         '<p class="project-description">' + escapeHtml(item.description.replace(/[#*_]/g, "").slice(0, 220)) + '</p>' +
-        '<div class="card-bottom"><span class="release-preview"><span class="tiny-dot"></span> ' + builds.length + ' ' + tr("files") + ' · ' + item.releases.length + ' ' + tr("releases") + '</span><div class="card-actions"><button class="details-button" data-utility-project="' + escapeHtml(item.id) + '">' + escapeHtml(tr("details")) + ' ' + iconSvg.arrow + '</button></div></div></article>';
+        '<div class="card-bottom"><span class="release-preview">' + builds.length + ' ' + tr("files") + ' · ' + item.releases.length + ' ' + tr("releases") + '</span><div class="card-actions"><button class="details-button" data-utility-project="' + escapeHtml(item.id) + '">' + escapeHtml(tr("details")) + ' ' + iconSvg.arrow + '</button></div></div></article>';
     }).join("");
     document.getElementById("utilitiesVisibleCount").textContent = String(visible.length).padStart(2,"0") + " / " + String(utilities.length).padStart(2,"0");
     document.getElementById("utilitiesEmpty").classList.toggle("hidden", visible.length !== 0);
@@ -809,7 +809,7 @@
       }
       const meta = document.createElement("div");
       meta.className = "news-meta";
-      meta.textContent = (item.date || "") + " · RQJEY STUDIO · ID: " + (item.id || "—");
+      meta.textContent = (item.date || "") + " · RQJEY STUDIO";
       const title = document.createElement("h3");
       title.textContent = item.title || "";
       const body = document.createElement("div");
