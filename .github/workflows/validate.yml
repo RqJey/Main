@@ -16,4 +16,6 @@ jobs:
           node-version: 22
       - run: node --check app.js
       - run: node --check admin/admin.js
+      - run: node --check analyzer.js
+      - run: node --check minecraft-tools.js
       - run: python3 -m json.tool data/content.json > /dev/null
