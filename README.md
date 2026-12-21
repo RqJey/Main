@@ -1,16 +1,7 @@
-# RqJey
+# RqJey — Minecraft Mods
 
-A static developer portfolio hosted on GitHub Pages.
+Статический каталог клиентских Minecraft-модов. GitHub Pages совместим, сборка не требуется.
 
-## Structure
-- index.html, styles.css, app.js — public portfolio.
-- data/content.json — projects and field notes.
-- admin/ — private content editor.
-- analyzer.html / analyzer.js — local Minecraft log analyzer.
-- minecraft-tools.html / minecraft-tools.js — Minecraft calculators.
-- subpages.css — shared styles for utility pages.
-- old/ — historical website versions and archived sources.
-- .github/workflows/ — content publishing and validation.
+Карточки описаны в app.js. Актуальные версии, релизы и JAR-файлы загружаются напрямую из GitHub Releases API. Если API временно недоступен, используются резервные версии и ссылка на страницу релизов.
 
-## CMS
-Open /admin/, enter a GitHub token with repository Contents and Actions permissions, load the current JSON, edit it and publish. The token stays in the current page session.
+Источник релизов: https://github.com/RqJey/Minecraft-Mods/releases
