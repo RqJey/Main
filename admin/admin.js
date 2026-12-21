@@ -2,7 +2,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const REPO="RqJey/RqJey", FILE="data/content.json", WORKFLOW="publish-content.yml";
-const status=(message,error=false)=>{ $("status").textContent=message;$("status").style.color=error?"#ff9b9b":"#c7f36b"; };
+const status=(message,error=false)=>{ $("status").textContent=message;$("status").style.color=error?"#e39a8c":"#c7b7a7"; };
 let token="";
 async function request(url,options={}){const response=await fetch(url,{...options,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28",...(options.headers||{})}});if(!response.ok){const detail=await response.text();throw new Error("GitHub API "+response.status+": "+detail.slice(0,220));}return response.status===204?null:response.json();}
 $("load").addEventListener("click",async()=>{token=$("token").value.trim();if(!token){status("Сначала введи GitHub token.",true);return;}status("Загружаю контент…");try{const data=await request("https://api.github.com/repos/"+REPO+"/contents/"+FILE+"?ref=main");const decoded=decodeURIComponent(escape(atob(data.content.replace(/\n/g,""))));const parsed=JSON.parse(decoded);$("content").value=JSON.stringify(parsed,null,2);$("publish").disabled=false;status("Данные загружены. Можно редактировать.");}catch(e){status(e.message,true);}});
