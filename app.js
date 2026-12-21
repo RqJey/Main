@@ -301,10 +301,10 @@
       <article id="project-${escapeHtml(p.id)}" class="project-card accent-${escapeHtml(p.accent)}" style="--delay:${i * 45}ms">
         <div class="card-topline">
           <span class="project-category">${escapeHtml(projectField(p, "category"))}</span>
-          <div class="card-top-actions">${getProjectBadge(p)}<span class="card-index">${String(projects.indexOf(p) + 1).padStart(2,"0")}</span></div>
+          <div class="card-top-actions">${getProjectBadge(p)}</div>
         </div>
         <div class="card-main">
-          <div class="project-icon">${p.image ? '<img src="' + escapeHtml(p.image) + '" alt="" loading="lazy">' : escapeHtml(p.icon)}</div>
+          ${p.image ? '<div class="project-icon"><img src="' + escapeHtml(p.image) + '" alt="" loading="lazy"></div>' : ''}
           <div class="project-heading">
             <h3>${escapeHtml(p.name)}</h3>
             <span class="mc-version">Minecraft ${escapeHtml(p.minecraft)}</span>
@@ -312,8 +312,8 @@
         </div>
         <p class="project-description markdown-content">${renderInlineMarkdown(projectField(p, "description"))}</p>
         <div class="card-bottom">
-          <span class="release-preview"><span class="tiny-dot"></span> ${builds.length} ${tr("files")} · ${p.releases.length} ${tr("releases")}</span>
-          <div class="card-actions"><button class="icon-action" data-copy="${escapeHtml(p.id)}" title="${escapeHtml(tr("copyLink"))}" aria-label="${escapeHtml(tr("copyLink"))}">⧉</button><button class="icon-action" data-share="${escapeHtml(p.id)}" title="${escapeHtml(tr("share"))}" aria-label="${escapeHtml(tr("share"))}">↗</button><button class="details-button" data-project="${escapeHtml(p.id)}">${escapeHtml(tr("details"))} ${iconSvg.arrow}</button></div>
+          <span class="release-preview">${builds.length} ${tr("files")} · ${p.releases.length} ${tr("releases")}</span>
+          <div class="card-actions"><button class="icon-action" data-copy="${escapeHtml(p.id)}" title="${escapeHtml(tr("copyLink"))}" aria-label="${escapeHtml(tr("copyLink"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="1.5"></rect><path d="M16 5H5v12"></path></svg></button><button class="icon-action" data-share="${escapeHtml(p.id)}" title="${escapeHtml(tr("share"))}" aria-label="${escapeHtml(tr("share"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></button><button class="details-button" data-project="${escapeHtml(p.id)}">${escapeHtml(tr("details"))} ${iconSvg.arrow}</button></div>
         </div>
       </article>`;
     }).join("");
