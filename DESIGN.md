@@ -27,4 +27,4 @@ A personal developer archive with the restraint of an independent design studio.
 - All motion respects prefers-reduced-motion.
 
 ## Implementation
-Static GitHub Pages. Vanilla HTML, CSS and JavaScript. No frontend framework, runtime UI library, or build step. Project content remains in data/content.json; release metadata is read from the public GitHub Releases API. The CMS and publishing workflow are retained.
+Static GitHub Pages. Vanilla HTML, CSS and JavaScript. No frontend framework, runtime UI library, or build step. Project content remains in data/content.json; release metadata is read live from the public GitHub Releases API. Download actions select the most recently uploaded asset, while the details dialog exposes the release notes and every attached version/file. The CMS and publishing workflow are retained.
