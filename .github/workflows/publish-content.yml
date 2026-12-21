@@ -1,0 +1,46 @@
+name: Publish site content
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "Validated JSON content payload"
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: rqjey-content-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.actor == 'RqJey'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and write content
+        env:
+          CMS_PAYLOAD: ${{ inputs.payload }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          payload=json.loads(os.environ["CMS_PAYLOAD"])
+          content=payload.get("content")
+          if not isinstance(content,dict): raise SystemExit("content must be an object")
+          if not isinstance(content.get("projects"),list) or not isinstance(content.get("news"),list): raise SystemExit("projects and news must be arrays")
+          if len(content["projects"])>100 or len(content["news"])>30: raise SystemExit("content limit exceeded")
+          ids=[p.get("id") for p in content["projects"]]
+          if any(not isinstance(x,str) or not x for x in ids) or len(ids)!=len(set(ids)): raise SystemExit("invalid or duplicate project IDs")
+          Path("data/content.json").write_text(json.dumps(content,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"Validated {len(ids)} projects and {len(content['news'])} news items")
+          PY
+      - name: Commit content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/content.json
+          git diff --cached --quiet && exit 1
+          git commit -m "cms: publish site content"
+          git push origin HEAD:main

@@ -2,210 +2,85 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
-  <meta name="description" content="RqJey STUDIO | AURORA — моды, утилиты и инструменты для Minecraft.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="RqJey — независимый разработчик. Minecraft-моды, приложения и инструменты.">
+  <meta property="og:title" content="RqJey — проекты, которые живут в деле">
+  <meta property="og:description" content="Модификации Minecraft, небольшие приложения и инструменты.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="RqJey STUDIO | AURORA">
-  <meta property="og:title" content="RqJey STUDIO | AURORA">
-  <meta property="og:description" content="Моды, утилиты и инструменты для Minecraft.">
-  <meta property="og:url" content="https://rqjey.github.io/RqJey/">
-  <meta property="og:image" content="https://rqjey.github.io/RqJey/assets/logo.png">
-  <meta property="og:image:type" content="image/png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RqJey STUDIO | AURORA">
-  <meta name="twitter:description" content="Моды, утилиты и инструменты для Minecraft.">
-  <meta name="twitter:image" content="https://rqjey.github.io/RqJey/assets/logo.png">
-  <link rel="icon" type="image/png" href="https://rqjey.github.io/RqJey/assets/logo.png">
-  <link rel="apple-touch-icon" href="https://rqjey.github.io/RqJey/assets/logo.png">
-  <link rel="manifest" href="site.webmanifest">
-  <title>RqJey STUDIO | AURORA</title>
+  <title>RqJey — независимая разработка</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111827'/%3E%3Cpath d='M18 45V19h14c9 0 14 4 14 12 0 6-3 10-9 12l10 12H35L26 44h-1v1z' fill='%23c7f36b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ui-settings.css">
-  <link rel="stylesheet" href="studio.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
 </head>
-<body class="rq-loading">
-  <div class="boot-screen" id="bootScreen" role="status" aria-label="RqJey STUDIO | AURORA loading">
-    <div class="boot-mark"><img src="https://rqjey.github.io/RqJey/assets/logo.png" alt="" width="112" height="112"></div>
-    <div class="boot-caption">RQJEY STUDIO <span>·</span> INITIALIZING</div>
-    <div class="boot-line"><i></i></div>
-  </div>
-  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
-  <div class="ambient-background" aria-hidden="true"><span class="ambient-orb orb-a"></span><span class="ambient-orb orb-b"></span><span class="ambient-orb orb-c"></span></div>
-  <div class="aurora-ribbon" aria-hidden="true"></div>
-  <div class="cosmic-backdrop" id="cosmicBackdrop" aria-hidden="true">
-    <div class="solar-system-scene" role="img" aria-label="Солнечная система: Меркурий, Венера, Земля, Марс, Юпитер, Сатурн, Уран и Нептун; планеты расположены по порядку от Солнца">
-      <div class="solar-sun"></div>
-      <div class="solar-orbit orbit-mercury"><i class="solar-body mercury"></i></div>
-      <div class="solar-orbit orbit-venus"><i class="solar-body venus"></i></div>
-      <div class="solar-orbit orbit-earth"><i class="solar-body earth"><b class="solar-moon"></b></i></div>
-      <div class="solar-orbit orbit-mars"><i class="solar-body mars"></i></div>
-      <div class="solar-orbit orbit-jupiter"><i class="solar-body jupiter"><b aria-hidden="true"></b></i></div>
-      <div class="solar-orbit orbit-saturn"><i class="solar-body saturn"><span class="saturn-ring saturn-ring-back" aria-hidden="true"></span><span class="saturn-disc" aria-hidden="true"></span><span class="saturn-ring saturn-ring-front" aria-hidden="true"></span></i></div>
-      <div class="solar-orbit orbit-uranus"><i class="solar-body uranus"><b aria-hidden="true"></b></i></div>
-      <div class="solar-orbit orbit-neptune"><i class="solar-body neptune"><b aria-hidden="true"></b></i></div>
-      <div class="solar-system-caption">THE SOLAR SYSTEM <span>· NOT TO SCALE</span></div>
-    </div>
-    <div class="cosmic-planet" id="cosmicPlanet"></div><div class="cosmic-planet-caption" id="cosmicPlanetCaption">SOLAR SYSTEM</div>
-  </div>
-  <div class="sakura-branch-scene" aria-hidden="true"><img src="assets/sakura-branch.svg" alt=""></div>
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="RqJey STUDIO | AURORA home"><span class="brand-mark"><img src="https://rqjey.github.io/RqJey/assets/logo.png" alt=""></span><span class="brand-name">RqJey STUDIO <span class="brand-muted">| AURORA</span></span></a>
-      <nav class="nav" id="mainNav"><a class="nav-link active" href="#projects" data-i18n="navCatalog">Каталог</a><a class="nav-link" href="#newsSection" data-i18n="navNews">Новости</a><a class="nav-link" href="#about" data-i18n="navAbout">О проекте</a><a class="github-link" id="githubProfile" href="https://github.com/RqJey" target="_blank" rel="noopener noreferrer" aria-label="GitHub начальника"><span class="github-glyph" aria-hidden="true">⌘</span><span class="github-label"><span>Github</span><span>начальника</span></span><span class="external" aria-hidden="true">↗</span></a></nav>
-      <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню" aria-expanded="false">☰</button>
-      <div class="header-tools"><button class="utility-button" id="notifyButton" type="button" data-i18n="notifications">Уведомления</button><label class="sr-only" for="themeSelect">Theme</label><select id="themeSelect" class="header-select" aria-label="Theme"><option value="system" data-i18n="themeSystem">Системная</option><option value="light" data-i18n="themeLight">Светлая</option><option value="dark" data-i18n="themeDark">Тёмная</option></select><label class="sr-only" for="languageSelect">Language</label><select id="languageSelect" class="header-select language-select" aria-label="Language"><option value="ru">РУ</option><option value="en">EN</option></select><button class="analyzer-nav-button" id="toolsMenuButton" type="button" aria-label="Открыть центр утилит" title="Центр утилит" aria-haspopup="dialog" aria-controls="toolsChoiceBackdrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="m8 10 2.5 2-2.5 2M13 14h3"/></svg></button><button class="social-nav-button" id="socialNavButton" type="button" aria-haspopup="dialog" aria-controls="socialChoiceBackdrop" data-i18n="socials">Соц. сети</button></div>
-    </header>
-    <main id="top">
-      <section class="intro intro-showcase">
-        <div class="showcase-copy">
-          <h1 data-i18n-html="heroTitle">Создаю вещи,<br>которыми пользуются.</h1>
-          <p class="intro-copy" data-i18n="heroCopy">Полезные клиентские модификации для более удобной игры. Выбирай инструмент, изучай версии и скачивай актуальные сборки в пару кликов.</p>
-          <div class="hero-actions">
-            <a class="primary-cta" href="#projects"><span data-i18n="exploreMods">Смотреть проекты</span><span aria-hidden="true">↓</span></a>
-            <button class="secondary-cta" id="heroGithub" type="button" aria-haspopup="dialog" aria-controls="githubChoiceBackdrop"><span data-i18n="openGithub">Открыть GitHub</span><span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="intro-meta">
-            <span><b id="projectCount">0</b> <span data-i18n="projectsWord">проектов</span></span>
-            <span class="meta-divider"></span>
-            <span data-i18n="autoReleases">Релизы синхронизируются с GitHub</span>
-          </div>
-        </div>
-        <div class="showcase-art studio-plate" aria-label="RqJey — независимая разработка">
-          <div class="plate-top"><span>RQJEY / STUDIO</span><span>PERSONAL WORKS</span></div>
-          <div class="plate-emblem">
-            <svg class="plate-orbit" viewBox="0 0 520 360" aria-hidden="true">
-              <ellipse cx="260" cy="180" rx="224" ry="104" transform="rotate(-24 260 180)"></ellipse>
-              <ellipse cx="260" cy="180" rx="160" ry="72" transform="rotate(32 260 180)"></ellipse>
-              <path d="M32 180H488M260 22V338"></path>
-              <circle cx="412" cy="84" r="5"></circle>
-              <circle cx="111" cy="268" r="4"></circle>
-            </svg>
-            <img src="assets/logo.png" alt="Логотип RqJey">
-            <span class="plate-monogram">RQJ</span>
-          </div>
-          <div class="plate-bottom"><span>MODS</span><i></i><span>UTILITIES</span><i></i><span>TOOLS</span></div>
-        </div>
-      </section>
-      <section class="projects-section" id="projects">
-        <div class="section-heading"><div><div class="section-kicker" data-i18n="library">БИБЛИОТЕКА МОДОВ</div><h2 data-i18n="chooseTool">Выбери свой инструмент<span class="heading-period">.</span></h2><p class="section-subtitle" data-i18n="libraryCopy">Все актуальные сборки и история релизов в одном месте.</p></div><div class="project-total" id="visibleCount">00 / 00</div></div>
-        <div class="filter-bar"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Поиск по названию, категории..." autocomplete="off"><kbd>/</kbd></label><label class="filter-select-wrap"><span data-i18n="category">Категория</span><select id="categoryFilter" class="filter-select"><option value="all" data-i18n="allCategories">Все категории</option></select></label><label class="filter-select-wrap sort-wrap"><span data-i18n="sort">Сортировка</span><select id="sortSelect" class="filter-select"><option value="name" data-i18n="sortName">По названию</option><option value="latest" data-i18n="sortLatest">Сначала новые</option></select></label></div>
-        <div class="project-grid" id="projectGrid" aria-live="polite"></div><div class="empty-state hidden" id="emptyState" data-i18n="empty">Ничего не найдено. Попробуй изменить запрос или фильтр.</div>
-      </section>
-      <section class="projects-section utilities-section hidden" id="utilities">
-        <div class="section-heading"><div><div class="section-kicker" data-i18n="utilitiesKicker">БИБЛИОТЕКА УТИЛИТ</div><h2 data-i18n="utilitiesTitle">Полезные инструменты<span class="heading-period">.</span></h2><p class="section-subtitle" data-i18n="utilitiesCopy">Небольшие программы и утилиты. Версии и файлы автоматически загружаются из GitHub Releases.</p></div><div class="project-total" id="utilitiesVisibleCount">00 / 00</div></div>
-        <div class="filter-bar utilities-filter"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="utilitiesSearch" type="search" placeholder="Поиск по утилитам..." autocomplete="off"><kbd>⌕</kbd></label><label class="filter-select-wrap sort-wrap"><span data-i18n="sort">Сортировка</span><select id="utilitiesSort" class="filter-select"><option value="name" data-i18n="sortName">По названию</option><option value="latest" data-i18n="sortLatest">Сначала новые</option></select></label></div>
-        <div class="project-grid" id="utilitiesGrid" aria-live="polite"><div class="empty-state" data-i18n="loadingUtilities">Загрузка утилит из GitHub Releases...</div></div>
-        <div class="empty-state hidden" id="utilitiesEmpty" data-i18n="utilitiesEmpty">Утилиты не найдены.</div>
-      </section>
-      <section class="projects-section news-section hidden" id="newsSection">
-        <div class="section-heading"><div><div class="section-kicker">RQJEY STUDIO / UPDATES</div><h2>Новости и обновления<span class="heading-period">.</span></h2><p class="section-subtitle">Последние события и изменения проектов.</p></div></div>
-        <div class="news-grid" id="newsGrid"></div>
-        <nav class="news-pagination hidden" id="newsPagination" aria-label="Страницы новостей"></nav>
-      </section>
-      <section class="about-strip" id="about"><div class="about-text"><div class="section-kicker" data-i18n="aboutKicker">ЗА КАЖДЫМ МОДОМ — ИДЕЯ</div><h2 data-i18n="aboutTitle">Меньше рутины. Больше игры.</h2><p data-i18n="aboutCopy">RqJey STUDIO | AURORA — коллекция небольших инструментов и проектов. Новые версии автоматически появляются здесь после публикации релиза на GitHub.</p></div><div class="about-signature" aria-hidden="true"><span class="signature-mark">✳</span><span class="signature-copy"><b>RQJEY / STUDIO</b><small>MADE FOR YOUR NEXT SESSION</small></span></div></section>
-    </main>
-    <footer class="footer"><span>© <span id="year"></span> RqJey STUDIO | AURORA</span><span class="footer-center" data-i18n="footerTag">Made for better Minecraft sessions</span><a href="#top" data-i18n="backTop">Наверх ↑</a></footer>
-  </div>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="RqJey — на главную"><span class="brand-mark">R<span>Q</span></span><span class="brand-name">RqJey<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#work">Проекты</a><a href="#lab">Инструменты</a><a href="#about">Обо мне</a>
+    </nav>
+    <a class="top-link" href="https://github.com/RqJey" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
+  </header>
 
-  <div class="social-choice-backdrop hidden" id="socialChoiceBackdrop">
-    <section class="social-choice-dialog" role="dialog" aria-modal="true" aria-labelledby="socialChoiceTitle">
-      <button class="social-choice-close" id="socialChoiceClose" type="button" aria-label="Close">×</button>
-      <div class="social-choice-kicker">RQJEY <span>· SOCIAL</span></div>
-      <h2 id="socialChoiceTitle" data-i18n="socialChoiceTitle">Мои соц. сети</h2>
-      <p data-i18n="socialChoiceCopy">Заглядывай на стримы и в Telegram-канал.</p>
-      <a class="social-choice-link" href="https://www.twitch.tv/itz_rqjey" target="_blank" rel="noopener noreferrer">
-        <span class="social-choice-icon twitch-icon" aria-hidden="true">T</span><span><strong>Twitch</strong><small>twitch.tv/itz_rqjey</small></span><span class="social-choice-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="social-choice-link" href="https://t.me/afterframed" target="_blank" rel="noopener noreferrer">
-        <span class="social-choice-icon telegram-icon" aria-hidden="true">➤</span><span><strong>Telegram</strong><small>t.me/afterframed</small></span><span class="social-choice-arrow" aria-hidden="true">↗</span>
-      </a>
-    </section>
-  </div>
-
-  <div class="github-choice-backdrop hidden" id="githubChoiceBackdrop">
-    <section class="github-choice-dialog" role="dialog" aria-modal="true" aria-labelledby="githubChoiceTitle">
-      <button class="github-choice-close" id="githubChoiceClose" type="button" aria-label="Close">×</button>
-      <div class="github-choice-kicker">RQJEY <span>· GITHUB</span></div>
-      <h2 id="githubChoiceTitle" data-i18n="githubChoiceTitle">Куда перейти?</h2>
-      <p data-i18n="githubChoiceCopy">Выбери нужный репозиторий.</p>
-      <a class="github-choice-link" href="https://github.com/RqJey/Utilities/releases" target="_blank" rel="noopener noreferrer">
-        <span class="github-choice-icon" aria-hidden="true">⌘</span><span><strong data-i18n="githubUtilities">Библиотека утилит</strong><small>RqJey / Utilities · Releases</small></span><span class="github-choice-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="github-choice-link" href="https://github.com/RqJey/Minecraft-Mods/releases" target="_blank" rel="noopener noreferrer">
-        <span class="github-choice-icon" aria-hidden="true">◇</span><span><strong data-i18n="githubMods">Minecraft Mods</strong><small>RqJey / Minecraft-Mods</small></span><span class="github-choice-arrow" aria-hidden="true">↗</span>
-      </a>
-    </section>
-  </div>
-
-
-  <div class="tools-choice-backdrop hidden" id="toolsChoiceBackdrop">
-    <section class="tools-choice-dialog" role="dialog" aria-modal="true" aria-labelledby="toolsChoiceTitle">
-      <button class="tools-choice-close" id="toolsChoiceClose" type="button" aria-label="Закрыть">×</button>
-      <div class="tools-choice-kicker">RQJEY <span>· TOOLKIT</span></div>
-      <h2 id="toolsChoiceTitle">Центр утилит</h2>
-      <p>Выбери инструмент для Minecraft.</p>
-      <a class="tools-choice-link" href="analyzer.html">
-        <span class="tools-choice-icon" aria-hidden="true">⌕</span><span><strong>Анализатор логов</strong><small>Поиск причин вылетов Minecraft</small></span><span class="tools-choice-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="tools-choice-link" href="minecraft-tools.html#enchantments">
-        <span class="tools-choice-icon" aria-hidden="true">✦</span><span><strong>Калькулятор зачарований</strong><small>Комбинации книг и оценка стоимости опыта</small></span><span class="tools-choice-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="tools-choice-link" href="minecraft-tools.html#portals">
-        <span class="tools-choice-icon" aria-hidden="true">◇</span><span><strong>Калькулятор порталов</strong><small>Координаты между Верхним миром и Незером</small></span><span class="tools-choice-arrow" aria-hidden="true">↗</span>
-      </a>
-    </section>
-  </div>
-
-  <div class="modal-backdrop hidden" id="modalBackdrop">
-    <section class="release-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
-      <div class="modal-kicker">RQJEY STUDIO <span data-i18n="downloadCenter">· ЦЕНТР СКАЧИВАНИЯ</span></div>
-      <div class="modal-title-row">
-        <div class="modal-icon" id="modalIcon"></div>
-        <div><h2 id="modalTitle">Project</h2><p id="modalSubtitle"></p></div>
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="availability"><span class="pulse"></span> Независимая разработка · 2026</p>
+        <h1>Не просто<br>пишу код<span class="lime">.</span><br><span class="outline">Делаю штуки.</span></h1>
+        <p class="intro-text">Я RqJey. Создаю модификации Minecraft, небольшие приложения и инструменты, которыми действительно хочется пользоваться.</p>
+        <div class="intro-actions"><a class="button button-lime" href="#work">Смотреть проекты <span>↘</span></a><a class="text-link" href="https://github.com/RqJey" target="_blank" rel="noreferrer">Заглянуть в GitHub ↗</a></div>
       </div>
-      <div class="modal-description markdown-content" id="modalDescription"></div>
-      <div class="detail-stats" id="detailStats"><div class="detail-stat"><span class="detail-stat-icon">↓</span><span><strong id="downloadCount">0</strong><small data-i18n="totalDownloads">Всего скачиваний</small></span></div><div class="detail-stat"><span class="detail-stat-icon">◷</span><span><strong id="releaseCount">0</strong><small data-i18n="publishedReleases">Опубликовано релизов</small></span></div></div>
-      <div class="modal-divider"></div>
-      <div class="release-label-row">
-        <label for="versionSelect" data-i18n="chooseVersion">Выбери версию</label>
-        <span id="releaseStatus" class="release-status">Загрузка...</span>
+      <div class="intro-art" aria-label="Графический знак RqJey">
+        <div class="art-top"><span>RQJ / PERSONAL ARCHIVE</span><span>NO. 026</span></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-core"><span>R</span><b>Q</b></div>
+        <div class="art-cross cross-a"></div><div class="art-cross cross-b"></div>
+        <div class="art-coordinate">52° 22' 12.0&quot; N<br>04° 53' 31.0&quot; E</div>
+        <div class="art-bottom"><span>BUILT WITH CURIOSITY</span><span>EST. 2024</span></div>
       </div>
-      <select id="versionSelect" class="version-select"></select>
-      <label class="file-select-label" for="fileSelect" data-i18n="buildFile">Файл сборки</label>
-      <select id="fileSelect" class="version-select" disabled></select>
-      <div class="release-info" id="releaseInfo"></div>
-      <div class="release-body markdown-content" id="releaseBody"></div>
-      <a class="download-button disabled" id="downloadButton" href="#" aria-disabled="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
-        <span data-i18n="downloadBuild">Скачать сборку</span><span class="download-size" id="downloadSize"></span>
-      </a>
-      <a class="release-notes-link" id="releaseNotes" href="#" target="_blank" rel="noreferrer"><span data-i18n="viewRelease">Посмотреть релиз на GitHub</span> ↗</a>
+      <div class="intro-foot"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 04</span></div>
     </section>
-  </div>
-  <div class="download-feedback" id="downloadFeedback" aria-live="polite"><span class="download-feedback-icon">↓</span><span><b data-ru="Загрузка началась" data-en="Download started">Загрузка началась</b><small data-ru="Файл передан браузеру" data-en="File handed to your browser">Файл передан браузеру</small></span><i></i></div>
-  <div class="toast" id="toast" role="status"></div>
-  <a class="admin-float-button" href="admin/" aria-label="Открыть админ-кабинет" title="Админ-кабинет"><span class="admin-float-icon" aria-hidden="true">⌘</span><span>Админ-кабинет</span></a>
-  <a class="faq-float-button" href="faq.html" aria-label="Открыть FAQ" title="FAQ">FAQ</a>
-  <div class="theme-picker-wrap">
-    <button class="cosmic-toggle" id="cosmicToggle" type="button" aria-label="Выбрать тему оформления" title="Выбрать тему" aria-haspopup="true" aria-expanded="false" aria-controls="themePicker"><span aria-hidden="true">✧</span><span class="cosmic-toggle-hint" aria-hidden="true">Темы оформления</span></button>
-    <div class="theme-picker hidden" id="themePicker" role="group" aria-label="Выбор темы">
-      <div class="theme-picker-title">ТЕМА ОФОРМЛЕНИЯ</div>
-      <button class="theme-option" type="button" data-site-theme="standard"><span class="theme-swatch swatch-standard"></span><span><strong>Стандартная</strong><small>Обычный стиль сайта</small></span><span class="theme-check">✓</span></button>
-      <button class="theme-option" type="button" data-site-theme="cosmic"><span class="theme-swatch swatch-cosmic"></span><span><strong>Космос</strong><small>Планеты и звёздное небо</small></span><span class="theme-check">✓</span></button>
-      <button class="theme-option" type="button" data-site-theme="aurora"><span class="theme-swatch swatch-aurora-arctic" aria-hidden="true">❄</span><span><strong>Полярное сияние</strong><small>Северное сияние, ледяные оттенки и снег</small></span><span class="theme-check">✓</span></button>
-      <button class="theme-option" type="button" data-site-theme="sakura"><span class="theme-swatch swatch-sakura" aria-hidden="true">🌸</span><span><strong>Сакура</strong><small>Нежные розовые оттенки и лепестки</small></span><span class="theme-check">✓</span></button>
-    </div>
-  </div>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
-  <script src="aurora.js"></script>
 
-  
-  <script src="ui-settings.js"></script>
+    <section class="work-section section-wrap" id="work">
+      <div class="section-head">
+        <div><p class="section-index">ВЫБРАННЫЕ РАБОТЫ <span>✳</span></p><h2>Из идеи<br>в <em>реальность.</em></h2></div>
+        <p class="section-aside">Небольшая коллекция проектов, экспериментов и решений. У каждого своя задача — и свой характер.</p>
+      </div>
+      <div class="work-toolbar">
+        <div class="filters" id="filters" aria-label="Фильтр проектов"><button class="filter active" data-filter="all">Все работы</button></div>
+        <label class="search-box"><span>⌕</span><input id="projectSearch" type="search" placeholder="Найти проект…" autocomplete="off"></label>
+      </div>
+      <div class="project-list" id="projectList"><div class="loading-row">Собираю проекты<span class="loading-dots">...</span></div></div>
+      <p class="catalog-note"><span class="note-mark">↳</span> Версии и файлы релизов подгружаются напрямую из GitHub. <a href="https://github.com/RqJey/Minecraft-Mods/releases" target="_blank" rel="noreferrer">Все релизы ↗</a></p>
+    </section>
+
+    <section class="lab-section" id="lab">
+      <div class="section-wrap lab-inner">
+        <div class="lab-heading"><p class="section-index">НЕБОЛЬШИЕ ПОМОЩНИКИ <span>✳</span></p><h2>Полезное<br>лежит <em>здесь.</em></h2><p>Инструменты, которые решают конкретную задачу без лишних движений.</p></div>
+        <div class="tool-list">
+          <a class="tool-row" href="https://rqjey.github.io/RqJey/analyzer.html"><span class="tool-no">A / 01</span><span class="tool-name">Log Analyzer</span><span class="tool-desc">Разбор логов Minecraft</span><span class="tool-arrow">↗</span></a>
+          <a class="tool-row" href="https://rqjey.github.io/RqJey/minecraft-tools.html"><span class="tool-no">B / 02</span><span class="tool-name">Minecraft Tools</span><span class="tool-desc">Калькуляторы и расчёты</span><span class="tool-arrow">↗</span></a>
+          <a class="tool-row" href="https://github.com/RqJey/Utilities/releases"><span class="tool-no">C / 03</span><span class="tool-name">Utilities</span><span class="tool-desc">Программы для Windows</span><span class="tool-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="about-stamp">MADE<br>BY<br>RQJEY<span>®</span></div>
+      <div class="about-copy"><p class="section-index">НЕМНОГО КОНТЕКСТА <span>✳</span></p><h2>Люблю, когда<br>вещи <em>работают.</em></h2><p>Мне нравится превращать небольшие идеи в законченные проекты. От клиентских модов для Minecraft до приложений и веб-инструментов — важны не громкие обещания, а то, насколько хорошо всё работает в реальности.</p><div class="social-links"><a href="https://github.com/RqJey" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://t.me/afterframed" target="_blank" rel="noreferrer">Telegram ↗</a><a href="https://www.twitch.tv/itz_rqjey" target="_blank" rel="noreferrer">Twitch ↗</a></div></div>
+    </section>
+
+    <section class="updates-section section-wrap" id="updates">
+      <div class="updates-title"><p class="section-index">СВЕЖИЕ ЗАПИСИ <span>✳</span></p><h2>Что <em>нового?</em></h2></div>
+      <div class="news-list" id="newsList"><p class="muted">Новости появятся здесь.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">R<span>Q</span></span><span class="brand-name">RqJey<span class="brand-dot">.</span></span></a><span>Сделано с интересом, а не по шаблону.</span><a href="#top">Наверх ↑</a><span class="footer-year">© <span id="year"></span> RqJey</span></footer>
 </body>
 </html>
