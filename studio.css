@@ -78,7 +78,7 @@ a { text-underline-offset: 4px; }
   text-transform: uppercase;
   color: var(--studio-text);
 }
-.intro-showcase h1 span { color: var(--studio-blue); background: none; -webkit-background-clip: initial; background-clip: initial; }
+.intro-showcase h1 span { color: inherit; background: none; -webkit-background-clip: initial; background-clip: initial; }
 .intro-showcase .intro-copy {
   max-width: 520px;
   margin: 0 0 30px;
@@ -351,3 +351,13 @@ body:not(.cosmic-mode):not(.aurora-mode):not(.sakura-mode) .aurora-ribbon,
 body:not(.cosmic-mode):not(.aurora-mode):not(.sakura-mode) .particle-canvas { display: none !important; }
 .project-card:hover { transform: none !important; background: #142139; }
 html[data-theme="light"] .project-card:hover { background: #e6edf7; }
+
+/* Shared type and controls on the supporting tools pages. */
+.analyzer-main h1, .mc-tools-main h1, .faq-main h1 {
+  color: var(--studio-text); font-family: var(--studio-display); font-weight: 700;
+  letter-spacing: -.02em; text-transform: uppercase;
+}
+.analyzer-main h1 em, .mc-tools-main h1 em { color: inherit; font-style: normal; }
+.analyzer-eyebrow, .mc-tools-eyebrow { display: none !important; }
+.analyzer-panel, .mc-tool-panel { border-color: var(--studio-line) !important; border-radius: 10px !important; background: var(--studio-panel) !important; box-shadow: none !important; }
+.analyzer-back, .faq-back-link { color: var(--studio-blue) !important; }
