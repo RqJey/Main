@@ -1,29 +1,29 @@
-# RqJey — Obsidian Editorial
+# RqJey — Tactile Obsidian Craft
 
 ## Creative direction
-A personal developer archive with the restraint of an independent design studio. Warm, tactile, quiet and confident. No dashboard template, no gradient-heavy SaaS tropes, no three-equal-card hero.
+A tactile, quietly expressive personal developer archive. The site should feel made from warm dark material rather than assembled from a generic dark SaaS kit. The work leads; the chrome recedes.
 
 ## Visual language
-- Primary canvas: warm obsidian #110E0D.
-- Surfaces: translucent warm charcoal with 12–18px backdrop blur.
-- Text: soft alabaster #F3EFEA; secondary warm grey #A39B93.
-- Accent: monochrome alabaster CTA; subtle stone/bronze details only.
-- Display: Plus Jakarta Sans, tight tracking and compact line-height.
-- Body: Manrope.
-- UI: thin low-contrast borders, capsule controls, 20–28px panel radii.
+- Primary canvas: deep warm obsidian, near-black brown rather than blue-black.
+- Surfaces: matte charcoal glass with restrained translucency, fine full borders and soft offset shadows.
+- Texture: extremely subtle noise and ambient light, never competing with text or content.
+- Text: warm alabaster primary, muted stone secondary, restrained bronze/umber details.
+- Display: Syne for a distinct, compact headline voice; Manrope for readable body and interface text.
+- Controls: compact capsules, tactile hover lift, clear focus rings, calm states.
 
 ## Composition
-- Floating glass navigation.
-- Centered editorial hero with oversized two-line statement and orbital maker's mark.
-- One asymmetrical featured-project panel followed by a quiet searchable archive.
-- Asymmetric toolbox Bento: one large diagnostic tool and two smaller utilities.
+- Floating capsule navigation.
+- Broad, left-led hero with a generous text measure and a restrained orbital maker's mark to the right on desktop; stacked naturally on mobile.
+- Featured project as a single asymmetrical showcase, followed by a searchable project archive.
+- Asymmetric toolbox Bento with one leading diagnostic tool and supporting utilities.
 - Editorial about section and compact field-notes list.
+- The shared page shell is deliberately wide; the hero is not constrained to a narrow centered column.
 
 ## Interaction
-- Progressive reveal with a restrained 18px lift.
-- Hover states lift by 1–3px and strengthen borders.
-- Filters and search remain keyboard-accessible native controls.
-- Mobile navigation collapses into a compact menu.
+- One coherent entrance rhythm, restrained hover lift and border response.
+- Native search and category filters remain keyboard-accessible.
+- Focus states use the warm palette and remain clearly visible.
+- Mobile navigation stays compact; decorative cursor effects are not used on touch layouts.
 - All motion respects prefers-reduced-motion.
 
 ## Implementation
