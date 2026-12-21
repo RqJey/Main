@@ -1,18 +1,30 @@
-# RqJey — design system
+# RqJey — Obsidian Editorial
 
-## Direction contract
-- THESIS: A personal project archive that feels like an independent maker's desk, not a SaaS landing page or generic developer template.
-- OWN-WORLD: Ink-blue work surface, warm mineral paper, acidic chartreuse signal, thin technical rules, oversized blunt display lettering, and a circular orbital maker's mark.
-- STORY: Visitors meet the developer, scan real projects, filter the catalogue, and move directly to current releases; tools and contact links are secondary but easy to find.
-- FIRST VIEWPORT: Split composition: left-aligned oversized three-line statement and two clear actions; right-side custom orbital RQ monogram; compact identity bar above and scroll cue below.
-- FORM: Editorial maker's archive; code-led implementation, with the project catalogue as a ruled list rather than a card grid. Seed: none (unavailable).
-- FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+## Creative direction
+A personal developer archive with the restraint of an independent design studio. Warm, tactile, quiet and confident. No dashboard template, no gradient-heavy SaaS tropes, no three-equal-card hero.
 
-## Visual system
-- Palette: ink #111827, raised ink #1B2638, mineral paper #F0F0E9, chartreuse #C7F36B, muted slate #AAB4C3.
-- Typography: Archivo Black for display; Manrope for body and controls.
-- Composition: generous margins, asymmetrical split hero, paper-colour project catalogue, chartreuse tool band, restrained lower-page content.
-- Components: compact navigation, text-first project rows, pill filters, search field, direct release actions, small news list.
-- Motion: short hover shifts only; reduced-motion respected.
-- Responsive: single-column hero and content at narrow widths; mobile navigation toggle; project actions remain visible and reachable.
-- Implementation: static HTML/CSS/vanilla JS. No framework, UI library, build system, or runtime dependency.
+## Visual language
+- Primary canvas: warm obsidian #110E0D.
+- Surfaces: translucent warm charcoal with 12–18px backdrop blur.
+- Text: soft alabaster #F3EFEA; secondary warm grey #A39B93.
+- Accent: monochrome alabaster CTA; subtle stone/bronze details only.
+- Display: Plus Jakarta Sans, tight tracking and compact line-height.
+- Body: Manrope.
+- UI: thin low-contrast borders, capsule controls, 20–28px panel radii.
+
+## Composition
+- Floating glass navigation.
+- Centered editorial hero with oversized two-line statement and orbital maker's mark.
+- One asymmetrical featured-project panel followed by a quiet searchable archive.
+- Asymmetric toolbox Bento: one large diagnostic tool and two smaller utilities.
+- Editorial about section and compact field-notes list.
+
+## Interaction
+- Progressive reveal with a restrained 18px lift.
+- Hover states lift by 1–3px and strengthen borders.
+- Filters and search remain keyboard-accessible native controls.
+- Mobile navigation collapses into a compact menu.
+- All motion respects prefers-reduced-motion.
+
+## Implementation
+Static GitHub Pages. Vanilla HTML, CSS and JavaScript. No frontend framework, runtime UI library, or build step. Project content remains in data/content.json; release metadata is read from the public GitHub Releases API. The CMS and publishing workflow are retained.
