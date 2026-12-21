@@ -1,18 +1,17 @@
 # Product
 
-RqJey is a personal developer portfolio and project archive. It introduces the developer's work and helps visitors explore Minecraft modifications, utilities, browser tools, and releases.
+RqJey is a personal developer portfolio and project archive.
 
-## Primary tasks
-- Understand who makes the projects.
-- Browse and filter the project catalogue.
-- Open a project's GitHub release or download its latest available asset.
-- Use the browser-based Minecraft log analyzer and calculators.
-- Read updates and find social/contact links.
+## Main visitor journeys
+1. Understand the developer and the kind of things they make.
+2. Discover the featured project and browse the complete catalogue.
+3. Filter/search projects and open the current GitHub release.
+4. Use small browser tools for Minecraft diagnostics and calculations.
+5. Read short project notes and find social links.
 
-## Constraints
+## Content and operations
 - Static GitHub Pages hosting.
-- Vanilla HTML, CSS, and JavaScript.
+- Project and news data stored in data/content.json.
+- GitHub Releases API provides current versions and downloadable assets.
+- /admin/ is a lightweight editor that dispatches the existing publish workflow.
 - No server runtime, framework, or UI library.
-- Project and news content is stored in data/content.json.
-- Release data is retrieved from the public GitHub Releases API.
-- The CMS publishes validated JSON through GitHub Actions.
